@@ -5,10 +5,11 @@
 
   <div class="nav-right">
     <div class="nav-item has-sub toggle-hover" id="res-dropdown">
-       <a class="nav-dropdown-link">Resources</a> 
-       <ul class="dropdown-menu dropdown-animated" role="menu">
+       <a class="nav-dropdown-link" id="rw-res-trigger" aria-haspopup="menu"
+  aria-expanded="false" aria-controls="rw-res-menu">Resources</a> 
+       <ul class="dropdown-menu dropdown-animated" role="menu" id="rw-res-menu" aria-labelledby="rw-res-trigger">
           {% for item in site.data.settings.menu_ext %}
-            <li role="menu-item" class="menu-item-rw"><a href="{{ item.url }}">{{ item.name }}</a></li>
+            <li  role="menuitem" class="menu-item-rw"><a href="{{ item.url }}">{{ item.name }}</a></li>
           {% endfor %}
        </ul>
     </div>
