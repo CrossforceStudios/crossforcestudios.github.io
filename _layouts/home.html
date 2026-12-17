@@ -78,46 +78,47 @@ layout: default
 </div>
 <div class="home-mobile">
   <div class="rw-stories">
+    
+    <!-- "All" Theatre -->
     <div class="rw-theatre" data-theatre="all">
       <h3 class="rw-theatre-title">All</h3>
-      {% for post in site.posts %}
-        {% if post.image %}
-        <article class="rw-story" style="--bg: url('{{ site.github.url }}/assets/img/{{ post.image }}'); ">
-
-        </article>
-        {% else %}
-        <article class="rw-story" style="--bg: url('{{ site.github.url }}/assets/img/hero-img.png'); ">
-              <div class="rw-story-content">
-                  <h1 class="uppercase text-white title">{{ post.title }}</h1>
-                  {% if post.update_type == "changelog" %}
-                  <h3 class="uppercase text-white sub-title u-opacity-90">Changes made since/until {{ post.date | date_to_string }}</h3>
-                {% else %}
-                <h3 class="uppercase text-white sub-title u-opacity-70">
-                  {{ post.content | strip_html | truncate: 64 }} 
-                </h3>
-                {% endif %}
-               </div>
-        </article>
-      {% endif %}
-   {% endfor %}
-    </div>
-    {% for category in site.categories %}
-    {% capture category_name %}{{ category | first }}{% endcapture %}
-
-      <div class="rw-theatre" data-theatre="{{ category_name }}">
-        <h3 class="rw-theatre-title">{{ category_name }}</h3>
-        {% for post in category %}
-            {% if post.image %}
-            <article class="rw-story" style="--bg: url('{{ site.github.url }}/assets/img/{{ post.image }}'); ">
-              
-            </article>
+      {% assign all_posts = site.posts | reverse %}
+      {% for post in all_posts %}
+        {% assign bg_path = post.image | default: 'hero-img.png' | prepend: '/assets/img/' | relative_url %}
+        <article class="rw-story" style="--bg: url('{{ bg_path }}');">
+          <div class="rw-story-content">
+            <h1 class="uppercase text-white title">{{ post.title }}</h1>
+            {% if post.update_type == "changelog" %}
+              <h3 class="uppercase text-white sub-title u-opacity-90">Changes made since/until {{ post.date | date_to_string }}</h3>
             {% else %}
-            <article class="rw-story" style="--bg: url('{{ site.github.url }}/assets/img/hero-img.png'); ">
-              
-            </article>
-          {% endif %}
+              <h3 class="uppercase text-white sub-title u-opacity-70">{{ post.content | strip_html | truncate: 64 }}</h3>
+            {% endif %}
+          </div>
+        </article>
       {% endfor %}
+    </div>
+
+    <!-- Category Theatres -->
+    {% for category in site.categories %}
+      {% assign category_name = category | first %}
+      {% assign category_posts = category | last | reverse %}
+      <div class="rw-theatre" data-theatre="{{ category_name | slugify }}">
+        <h3 class="rw-theatre-title">{{ category_name }}</h3>
+        {% for post in category_posts %}
+          {% assign bg_path = post.image | default: 'hero-img.png' | prepend: '/assets/img/' | relative_url %}
+          <article class="rw-story" style="--bg: url('{{ bg_path }}');">
+            <div class="rw-story-content">
+              <h1 class="uppercase text-white title">{{ post.title }}</h1>
+              {% if post.update_type == "changelog" %}
+                <h3 class="uppercase text-white sub-title u-opacity-90">Changes made since/until {{ post.date | date_to_string }}</h3>
+              {% else %}
+                <h3 class="uppercase text-white sub-title u-opacity-70">{{ post.content | strip_html | truncate: 64 }}</h3>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
       </div>
     {% endfor %}
+
   </div>
 </div>
