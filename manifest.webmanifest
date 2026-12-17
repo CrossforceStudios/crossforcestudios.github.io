@@ -1,0 +1,66 @@
+{
+    "name": "Rodblogan Warfare",
+    "short_name": "RW Franchise",
+    "id": "rodblogan_warfare_site",
+    "icons": [
+        {
+            "src": "assets/img/logo-128.png",
+            "type": "image/png",
+            "sizes": "128x128"
+        },
+        {
+            "src": "assets/img/logo-256.png",
+            "type": "image/png",
+            "sizes": "256x256"
+        },
+          {
+                    "src": "assets/img/logo-512.png",
+                    "type": "image/png",
+                    "sizes": "512x512"
+                }
+    ],
+    "shortcuts": [
+        {
+            "name": "RW Franchise",
+            "url": "/RodbloganWarfare/products",
+            "short_name": "Products",
+            "icons": [
+                {
+                    "src": "assets/img/logo-128.png",
+                    "type": "image/png",
+                    "sizes": "128x128"
+                },
+                {
+                    "src": "assets/img/logo-256.png",
+                    "type": "image/png",
+                    "sizes": "256x256"
+                },
+                 {
+                    "src": "assets/img/logo-512.png",
+                    "type": "image/png",
+                    "sizes": "512x512"
+                },
+                {
+                    "src": "assets/img/logo-32.png",
+                    "type": "image/png",
+                    "sizes": "32x32"
+                }
+            ]
+        }
+    ],
+    "theme_color": "#55AA7F",
+    "background_color": "#55AA7F",
+    "description": "Official site for the Rodblogan Warfare franchise",
+    "display": "standalone",
+    "display_override": ["window-controls-overlay"],
+    "orientation": "landscape-primary",
+    "lang": "en-US",
+    "categories": ["games", "entertainment", "news"],
+    "dir": "ltr",
+    "prefer_related_applications": false,
+    "edge_side_panel": {
+        "preferred_width": 250
+    },
+    "start_url": "https://crossforcestudios.github.io"
+
+}

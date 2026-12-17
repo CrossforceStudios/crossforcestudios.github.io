@@ -1,0 +1,36 @@
+# Change 'comments' to true for Disqus comments
+disqus:
+  comments: false
+  disqus_shortname: ''
+
+# If you are not using Google Analytics, please change 'google-ID' to an empty string
+google-ID: ''
+
+menu_ext:
+- {name: 'Wiki',   url: 'https://roblox-crossroads-warfare.fandom.com/wiki/Roblox_Crossroads_Warfare_Wiki'}
+- {name: 'Play', url: 'https://www.roblox.com/games/397197102/Rodblogan-Warfare-BETA'}
+- {name: 'Devlogs', url: 'https://www.youtube.com/playlist?list=PLC10JO6BtEpoAha4Jf917-7wsuSPzo5L8'}
+
+menu:
+- {name: "Products", url: "/products"}
+
+# Available social icons are powered by Font Awesome, so you can use any icon that they offer
+social:
+- {icon: 'github',     link: 'https://github.com/CrossforceStudios'}
+- {icon: 'twitter',    link: 'https://twitter.com/Aerodos12'}
+- {icon: 'rss', link: '/rss-feed.xml', size: 's' }
+# - {icon: 'rss-square', link: '/rss-feed.xml'}
+
+# Customize site text
+pagination:
+  next_page: 'Next'
+  previous_page: 'Previous'
+
+sharing_button_prompt: 'Feel free to share!'
+
+related_posts: 'You may also enjoy:'
+
+post_date_prefix: 'Written on'
+
+plugins:
+  - jekyll-sitemap

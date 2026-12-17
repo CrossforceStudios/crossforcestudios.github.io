@@ -1,0 +1,109 @@
+/*
+  Posts
+*/
+
+@media (max-width: 480px) {
+  .home-desktop {
+    display: none;
+  }
+
+
+  .home-mobile {
+      .rw-stories{
+        inline-size: 100vw;
+        block-size: 100vh;
+
+        display: grid;
+        grid: 1fr / auto-flow 100%;
+        gap: 1ch;
+
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior: contain;
+        touch-action: pan-x;
+
+        .rw-theatre {
+          display: grid;
+          grid: [story] 1fr / [story] 1fr;
+          scroll-snap-align: start;
+          scroll-snap-stop: always;
+          .rw-theatre-title {
+            color: rgb(250,250,250);
+          }
+          .rw-story {
+            grid-area: story;
+            background-size: cover;
+            background-image:
+            var(--bg),
+            linear-gradient(to top, lch(98 0 0), lch(90 0 0));
+            user-select: none;
+            touch-action: manipulation;
+
+            transition: opacity .3s cubic-bezier(0.4, 0.0, 1, 1);
+            .rw-story-content {
+              h1 {
+                font-size: 2.4rem;
+                position-anchor: --anchor-el;
+                top: anchor(bottom);
+              }
+              h3 {
+                font-size: 1.8rem;
+                position-anchor: --anchor-el;
+                top: anchor(bottom);
+              }
+            }
+            &.seen {
+              opacity: 0;
+              pointer-events: none;
+            }
+          }
+        }
+      }
+
+    
+  }
+}
+
+
+
+@media (min-width: 1025px) {
+  .home-mobile {
+    display: none;
+  }
+
+  .posts-container {
+    margin-bottom: 5rem;
+    padding: 0px;
+    list-style: none;
+  }
+  
+  /*
+    Thumbnail
+  */
+  
+  .thumbnail-container {
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: 5px;
+    margin-bottom: 25px;
+  }
+  
+  .thumbnail-container img{
+    margin-top: -11.5%;
+    margin-bottom: -11.5%;
+  }
+  
+  
+  #splash-img {
+    background-image: url("assets/img/hero-img.png");
+    max-width: 100%;
+    height: auto;
+  }
+
+  .pagination, .pagination-item {
+    width: 100vw;
+  }
+}
+
+
+
