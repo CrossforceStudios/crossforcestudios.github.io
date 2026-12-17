@@ -53,7 +53,7 @@
     "description": "Official site for the Rodblogan Warfare franchise",
     "display": "standalone",
     "display_override": ["window-controls-overlay"],
-    "orientation": "landscape-primary",
+    "orientation": "portrait-primary",
     "lang": "en-US",
     "categories": ["games", "entertainment", "news"],
     "dir": "ltr",
