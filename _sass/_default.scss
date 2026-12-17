@@ -37,8 +37,8 @@
     left: env(titlebar-area-x, 0);
     top: env(titlebar-area-y, 0);
     width: env(titlebar-area-width, 100%);
-    height: env(titlebar-area-height, 5%);
-    
+    height: env(titlebar-area-height, 6%);
+    font-family: "Montserrat", Segoe UI, Roboto, sans-serif;
     -webkit-app-region: drag;
     app-region: drag;
     .nav-right {
