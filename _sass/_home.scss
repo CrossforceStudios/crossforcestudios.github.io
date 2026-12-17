@@ -11,7 +11,8 @@
   .home-mobile {
   .rw-stories {
     inline-size: 100vw;
-    block-size: 100dvh; /* Prevents mobile browser bars from clipping the bottom */
+    /* Subtract your top navbar height so the story fits cleanly below it */
+    block-size: calc(100dvh - 56px);
 
     display: grid;
     grid: 1fr / auto-flow 100%;
@@ -33,44 +34,57 @@
       scroll-snap-align: start;
       scroll-snap-stop: always;
       position: relative;
+      overflow: hidden;
 
+      /* 1. Pin "All" / Category title to the top-left of the story cell */
       .rw-theatre-title {
         grid-area: story;
         align-self: start;
         justify-self: start;
-        z-index: 2;
+        z-index: 5;
         margin: 1rem;
         color: #F1E8D7;
-        font-size: 12pt;
-        anchor-name: --anchor-el; /* Registers the anchor for .rw-story-content */
+        font-size: 0.9rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
       }
 
       .rw-story {
         grid-area: story;
+        /* 2. Solid fallback background color prevents lower cards from bleeding through */
+        background-color: #141414;
         background-size: cover;
         background-position: center;
         background-image:
-          linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.7) 100%),
-          var(--bg),
-          linear-gradient(to top, lch(98 0 0), lch(90 0 0));
+          linear-gradient(to bottom, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.15) 45%, rgba(0, 0, 0, 0.85) 100%),
+          var(--bg);
         user-select: none;
         touch-action: manipulation;
         transition: opacity .3s cubic-bezier(0.4, 0.0, 1, 1);
 
+        /* 3. Only show the top-most unviewed story so text never stacks/overlaps */
+        &:not(:last-of-type) {
+          visibility: hidden;
+        }
+
         .rw-story-content {
-          position: absolute;
-          position-anchor: --anchor-el;
-          top: anchor(bottom);
-          inset-inline: 1rem; /* Keeps text padded within the card width */
+          /* Push content below .rw-theatre-title without relying on experimental anchor() */
+          padding: 3rem 1.25rem 1.5rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem;
 
           h1 {
-            font-size: 2.4rem;
-            margin-block: 0.5rem;
+            font-size: 1.4rem;
+            line-height: 1.2;
+            margin: 0;
           }
 
           h3 {
-            font-size: 1.8rem;
-            margin-block: 0;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            font-weight: 400;
+            margin: 0;
           }
         }
 
@@ -82,6 +96,7 @@
     }
   }
 }
+
 
 }
 
