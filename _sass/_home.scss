@@ -9,65 +9,80 @@
 
 
   .home-mobile {
-      .rw-stories{
-        inline-size: 100vw;
-        block-size: 100vh;
+  .rw-stories {
+    inline-size: 100vw;
+    block-size: 100dvh; /* Prevents mobile browser bars from clipping the bottom */
 
-        display: grid;
-        grid: 1fr / auto-flow 100%;
-        gap: 1ch;
+    display: grid;
+    grid: 1fr / auto-flow 100%;
+    gap: 1ch;
 
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        overscroll-behavior: contain;
-        touch-action: pan-x;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior: contain;
+    touch-action: pan-x;
 
-        @media (hover: hover) and (min-width: 480px) {
-          max-inline-size: 480px;
-          max-block-size: 848px;
-        }
+    @media (hover: hover) and (min-width: 480px) {
+      max-inline-size: 480px;
+      max-block-size: 848px;
+    }
 
-        .rw-theatre {
-          display: grid;
-          grid: [story] 1fr / [story] 1fr;
-          scroll-snap-align: start;
-          scroll-snap-stop: always;
-          .rw-theatre-title {
-            color: #F1E8D7;
-            font-size: 12pt;
-          }
-          .rw-story {
-            grid-area: story;
-            background-size: cover;
-            background-image:
-            var(--bg),
-            linear-gradient(to top, lch(98 0 0), lch(90 0 0));
-            user-select: none;
-            touch-action: manipulation;
+    .rw-theatre {
+      display: grid;
+      grid: [story] 1fr / [story] 1fr;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      position: relative;
 
-            transition: opacity .3s cubic-bezier(0.4, 0.0, 1, 1);
-            .rw-story-content {
-              h1 {
-                font-size: 2.4rem;
-                position-anchor: --anchor-el;
-                top: anchor(bottom);
-              }
-              h3 {
-                font-size: 1.8rem;
-                position-anchor: --anchor-el;
-                top: anchor(bottom);
-              }
-            }
-            &.seen {
-              opacity: 0;
-              pointer-events: none;
-            }
-          }
-        }
+      .rw-theatre-title {
+        grid-area: story;
+        align-self: start;
+        justify-self: start;
+        z-index: 2;
+        margin: 1rem;
+        color: #F1E8D7;
+        font-size: 12pt;
+        anchor-name: --anchor-el; /* Registers the anchor for .rw-story-content */
       }
 
-    
+      .rw-story {
+        grid-area: story;
+        background-size: cover;
+        background-position: center;
+        background-image:
+          linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.7) 100%),
+          var(--bg),
+          linear-gradient(to top, lch(98 0 0), lch(90 0 0));
+        user-select: none;
+        touch-action: manipulation;
+        transition: opacity .3s cubic-bezier(0.4, 0.0, 1, 1);
+
+        .rw-story-content {
+          position: absolute;
+          position-anchor: --anchor-el;
+          top: anchor(bottom);
+          inset-inline: 1rem; /* Keeps text padded within the card width */
+
+          h1 {
+            font-size: 2.4rem;
+            margin-block: 0.5rem;
+          }
+
+          h3 {
+            font-size: 1.8rem;
+            margin-block: 0;
+          }
+        }
+
+        &.seen {
+          opacity: 0;
+          pointer-events: none;
+        }
+      }
+    }
   }
+}
+
 }
 
 
