@@ -2,9 +2,12 @@
 layout: default
 ---
 <section class="frame">
-  <h1 class="font-light">
-    {{ page.title }}
-  </h1>
+  <div class="frame__header">
+    <h1 class="font-light">
+        {{ page.title }}
+      </h1>
+  </div>
+  
   {% if page.image %}
     <img src="{{ site.github.url }}/assets/img/{{ page.image }}" class="img-large">
   {% endif %}
